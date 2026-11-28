@@ -3,14 +3,14 @@ import { TicketLink } from "./ui";
 
 export function Hero() {
   return (
-    <section id="top" className="relative h-[calc(100svh-5.5rem)] min-h-[560px] overflow-hidden bg-ink">
+    <section id="top" className="relative h-[72svh] min-h-[440px] overflow-hidden bg-ink md:h-[calc(100svh-5.5rem)] md:min-h-[560px]">
       <Image
         src="/images/shopfront.jpg"
         alt="Henry and George Mills outside the Mills & Sons butcher's shop on Market Place, Southwold"
         fill
         priority
         sizes="100vw"
-        className="object-cover object-[70%_center]"
+        className="object-cover object-[78%_42%] md:object-[70%_center]"
       />
       <div
         aria-hidden
