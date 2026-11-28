@@ -1,26 +1,88 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@theme {
+  --color-paper: #f1eee6;
+  --color-bone: #e6e1d6;
+  --color-linen: #faf8f3;
+  --color-sky: #7dabc8;
+  --color-sky-soft: #d3e3ee;
+  --color-sky-deep: #4f7fa0;
+  --color-ink: #1f2f45;
+  --color-ink-soft: #46566b;
+  --color-blood: #a3271f;
+  --color-blood-deep: #7a1a14;
+  --color-slate: #d2cdc3;
+
+  --font-display: var(--font-anton), "Impact", sans-serif;
+  --font-sans: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5.5rem;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+em, i, cite, address { font-style: normal; }
+
+::selection {
+  background: var(--color-blood);
+  color: var(--color-linen);
+}
+
+@utility mask-animal {
+  mask-repeat: no-repeat;
+  mask-position: center;
+  mask-size: contain;
+  -webkit-mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  -webkit-mask-size: contain;
+}
+
+/* Price-ticket shape with notched corners */
+@utility ticket {
+  clip-path: polygon(
+    10px 0, calc(100% - 10px) 0, 100% 10px, 100% calc(100% - 10px),
+    calc(100% - 10px) 100%, 10px 100%, 0 calc(100% - 10px), 0 10px
+  );
+}
+
+/* White butcher's-shop wall tiles */
+@utility tiles {
+  background-color: var(--color-linen);
+  background-image:
+    linear-gradient(to right, color-mix(in oklab, var(--color-ink) 9%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in oklab, var(--color-ink) 9%, transparent) 1px, transparent 1px);
+  background-size: 72px 36px;
+}
+
+/* Torn receipt edges */
+@utility torn {
+  -webkit-mask: conic-gradient(from -45deg at 50% 8px, #000 90deg, transparent 0) 0 0 / 12px 8px repeat-x,
+    linear-gradient(#000, #000) 0 8px / 100% calc(100% - 16px) no-repeat,
+    conic-gradient(from 135deg at 50% 0, #000 90deg, transparent 0) 0 100% / 12px 8px repeat-x;
+  mask: conic-gradient(from -45deg at 50% 8px, #000 90deg, transparent 0) 0 0 / 12px 8px repeat-x,
+    linear-gradient(#000, #000) 0 8px / 100% calc(100% - 16px) no-repeat,
+    conic-gradient(from 135deg at 50% 0, #000 90deg, transparent 0) 0 100% / 12px 8px repeat-x;
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.9s cubic-bezier(.2,.7,.2,1), transform 0.9s cubic-bezier(.2,.7,.2,1);
+}
+.reveal.is-in {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .reveal { opacity: 1; transform: none; transition: none; }
 }
